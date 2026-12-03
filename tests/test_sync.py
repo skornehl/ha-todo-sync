@@ -234,3 +234,26 @@ def test_completed_on_alexa_is_checked_off_in_keep_at_once():
     snap = {"milch": {"summary": "Milch", "a": True, "b": OPEN}}
     r = run_c([Item("a-Milch", "Milch", DONE)], b("Milch"), snap)
     assert ops(r) == [("b", "set_status", "Milch", DONE)]
+
+
+# -- delete_on_b -------------------------------------------------------------------
+
+
+def test_delete_on_b_item_gone_from_alexa_is_deleted_in_keep():
+    snap = {"milch": {"summary": "Milch", "a": True, "b": OPEN}}
+    r = sync.merge([], b("Milch"), snap, {}, 1000.0, GRACE, 0, delete_on_b=True)
+    assert ops(r) == [("b", "remove", "Milch", None)]
+    assert "milch" not in r.snapshot
+
+
+def test_delete_on_b_completed_on_alexa_is_deleted_in_keep():
+    snap = {"milch": {"summary": "Milch", "a": True, "b": OPEN}}
+    r = sync.merge(a(done=["Milch"]), b("Milch"), snap, {}, 1000.0, GRACE, 0, delete_on_b=True)
+    assert ops(r) == [("b", "remove", "Milch", None)]
+
+
+def test_delete_on_b_keeps_check_off_in_keep():
+    snap = {"milch": {"summary": "Milch", "a": True, "b": OPEN}}
+    r = sync.merge(a("Milch"), b(done=["Milch"]), snap, {}, 1000.0, GRACE, 0, delete_on_b=True)
+    assert ops(r) == [("a", "set_status", "Milch", DONE)]
+    assert r.snapshot["milch"] == {"summary": "Milch", "a": False, "b": DONE}

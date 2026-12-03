@@ -80,6 +80,7 @@ def merge(
     now: float,
     grace: float,
     confirm: float,
+    delete_on_b: bool = False,
 ) -> MergeResult:
     """Compute the actions that bring A and B in line with each other.
 
@@ -87,6 +88,8 @@ def merge(
     pending: "<side>:<key>" -> {"expect": value, "ts": float}, plus
              "gone:<side>:<key>" -> {"since": float} for items that went
              missing and are not yet confirmed gone
+    delete_on_b: an item checked off or removed on A is deleted on B instead
+             of being checked off there
     """
     a_all = index(a_items)
     b_idx = index(b_items)
@@ -136,7 +139,7 @@ def merge(
             or (s or {}).get("summary", key)
         )
 
-        a_t, b_t = _decide(a, b, s)
+        a_t, b_t = _decide(a, b, s, delete_on_b)
         # Defer changes to a side whose read is in doubt; the next run
         # decides again with a complete read or a confirmed absence.
         if a_assumed and a_t != a:
@@ -171,7 +174,9 @@ def merge(
     return result
 
 
-def _decide(a: bool, b: str | None, s: dict[str, Any] | None) -> tuple[bool, str | None]:
+def _decide(
+    a: bool, b: str | None, s: dict[str, Any] | None, delete_on_b: bool = False
+) -> tuple[bool, str | None]:
     """Target (open on A, status on B) for one item."""
     if s is None:
         # Unknown so far: whatever exists anywhere is new and is copied over.
@@ -190,7 +195,10 @@ def _decide(a: bool, b: str | None, s: dict[str, Any] | None) -> tuple[bool, str
     if a_changed and not b_changed:
         if a:  # (re)added on A
             return True, OPEN
-        # checked off or removed on A: check it off on B, keep it there
+        # checked off or removed on A: check it off on B and keep it there,
+        # or delete it on B if so configured
+        if delete_on_b:
+            return False, None
         return False, (DONE if b is not None else None)
 
     if b_changed and not a_changed:

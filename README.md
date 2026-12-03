@@ -30,6 +30,11 @@ List A is meant for lists that cannot keep checked-off items: the Alexa
 shopping list removes an item as soon as it is checked off. Put that list
 in A and the list that keeps completed items (Keep) in B.
 
+**Option *Delete it on list B*** (Configure on the integration entry, off by
+default): an item that is checked off or disappears on list A is deleted on
+list B instead of being checked off there. Checking off on list B still keeps
+the item in B as completed.
+
 Syncs run 10 seconds after a change on either list and every 5 minutes.
 Changes made in Google Keep only reach Home Assistant when Google Keep
 Sync polls (every 15 minutes by default).

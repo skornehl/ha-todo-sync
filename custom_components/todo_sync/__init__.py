@@ -23,6 +23,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: TodoSyncConfigEntry) -> 
     entry.runtime_data = manager
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await manager.async_setup()
+    entry.async_on_unload(entry.add_update_listener(_async_options_updated))
 
     if not hass.services.has_service(DOMAIN, SERVICE_SYNC_NOW):
 
@@ -32,6 +33,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: TodoSyncConfigEntry) -> 
 
         hass.services.async_register(DOMAIN, SERVICE_SYNC_NOW, _sync_now, schema=SYNC_NOW_SCHEMA)
     return True
+
+
+async def _async_options_updated(hass: HomeAssistant, entry: TodoSyncConfigEntry) -> None:
+    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: TodoSyncConfigEntry) -> bool:

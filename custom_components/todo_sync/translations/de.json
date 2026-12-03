@@ -35,5 +35,16 @@
         }
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "description": "Wenn ein Eintrag in Liste A abgehakt oder entfernt wird",
+        "data": {
+          "delete_on_b": "In Liste B löschen (sonst wird er dort abgehakt)"
+        }
+      }
+    }
   }
 }

@@ -21,6 +21,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     ABSENCE_CONFIRM_SECONDS,
+    CONF_DELETE_ON_B,
     CONF_LIST_A,
     CONF_LIST_B,
     DEBOUNCE_SECONDS,
@@ -56,6 +57,7 @@ class TodoSyncManager:
         self.entry = entry
         self.list_a: str = entry.data[CONF_LIST_A]
         self.list_b: str = entry.data[CONF_LIST_B]
+        self.delete_on_b: bool = entry.options.get(CONF_DELETE_ON_B, False)
         self._store: Store[dict[str, Any]] = Store(
             hass, STORAGE_VERSION, f"{DOMAIN}_{entry.entry_id}"
         )
@@ -145,6 +147,7 @@ class TodoSyncManager:
             now,
             PENDING_GRACE_SECONDS,
             ABSENCE_CONFIRM_SECONDS,
+            self.delete_on_b,
         )
         if not force:
             self._check_mass_change(result.actions)
