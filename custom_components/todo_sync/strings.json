@@ -35,5 +35,16 @@
         }
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "When an item is checked off or removed on list A",
+        "data": {
+          "delete_on_b": "Delete it on list B (otherwise it is checked off there)"
+        }
+      }
+    }
   }
 }
