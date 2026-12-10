@@ -5,6 +5,7 @@
 [![Home Assistant 2025.6+](https://img.shields.io/badge/Home%20Assistant-2025.6%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Checks](https://img.shields.io/github/actions/workflow/status/skornehl/ha-todo-sync/validate.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/skornehl/ha-todo-sync/actions/workflows/validate.yml)
 [![License](https://img.shields.io/github/license/skornehl/ha-todo-sync?style=for-the-badge&color=9333EA)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-yellow?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/skornehl)
 
 Keeps two Home Assistant to-do lists in step, in both directions - for
 example the **Alexa shopping list** and a **Google Keep** checklist (via
@@ -71,3 +72,7 @@ other side.
 ## License
 
 MIT
+
+## Support
+
+If this saves you time, you can [buy me a coffee](https://buymeacoffee.com/skornehl).
